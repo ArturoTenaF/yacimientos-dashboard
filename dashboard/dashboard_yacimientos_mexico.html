@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard de Yacimientos de Mexico</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #68758a;
+      --line: #dce2ea;
+      --accent: #0f7a70;
+      --accent-soft: #d8eeeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    header {
+      padding: 32px clamp(20px, 5vw, 64px) 20px;
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    main {
+      padding: 24px clamp(20px, 5vw, 64px) 48px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .metric,
+    .chart,
+    .empty {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .metric {
+      min-height: 96px;
+      padding: 18px;
+    }
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 28px;
+      color: var(--accent);
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .chart,
+    .empty {
+      padding: 22px;
+    }
+    .chart h2,
+    .empty h2 {
+      margin: 0 0 18px;
+      font-size: 20px;
+    }
+    .bars {
+      display: grid;
+      gap: 12px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 220px) minmax(160px, 1fr) minmax(90px, auto);
+      align-items: center;
+      gap: 12px;
+      min-height: 30px;
+    }
+    .bar-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+    .bar-value,
+    .empty {
+      color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .bar-label {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Yacimientos de Mexico</h1>
+    <p>Vista ejecutiva de produccion y reservas por campo. Actualiza los CSV y ejecuta el script para regenerar este tablero.</p>
+  </header>
+  <main>
+    <section class="metrics">
+    <section class="metric">
+      <span>Campos</span>
+      <strong>0</strong>
+    </section>
+    
+    <section class="metric">
+      <span>Aceite bpd</span>
+      <strong>0</strong>
+    </section>
+    
+    <section class="metric">
+      <span>Gas MMpcd</span>
+      <strong>0.0</strong>
+    </section>
+    
+    <section class="metric">
+      <span>Reservas 2P MMb</span>
+      <strong>0.0</strong>
+    </section>
+    </section>
+    <section class="charts">
+        <section class="empty">
+          <h2>Datos pendientes</h2>
+          <p>Agrega informacion a los CSV de la carpeta data y vuelve a ejecutar scripts/analisis.py.</p>
+        </section>
+        </section>
+  </main>
+</body>
+</html>
